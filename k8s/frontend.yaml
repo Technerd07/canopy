@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: frontend
+    app: canopy-frontend
   name: frontend
   namespace: canopy
 spec:
