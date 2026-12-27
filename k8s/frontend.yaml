@@ -17,17 +17,24 @@ spec:
     spec:
       containers:
       - image: nginxfrontendv1:latest
-        name: nginxfrontendv1
+        imagePullPolicy: IfNotPresent 
+        name: nginxfrontendv1podcontainer
         ports:
           - name: http
-            containerPort: 8080
+            containerPort: 80
         resources: 
           requests:
-            - cpu: 100m
-            - memory: 250m
+             cpu: 100m
+             memory: 250Mi
           limits:
-            - cpu: 200m
-            - memory: 500Mi 
+             cpu: 200m
+             memory: 500Mi 
+        startupProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            periodSeconds: 5
+            failureThreshold: 3
         readinessProbe:
             httpGet:
                 path: /healthz
@@ -35,18 +42,5 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 5
             timeoutSeconds: 2 
-            failureThreshold: 1
-      initContainers:
-        - name: verify-web-assets
-          image: busybox:latest
-          command:
-             - sh
-             - echo "Checking required frontend files..." for f in index.html styles.css app.js; do test -s "/usr/share/nginx/html/$f" || { echo "Missing or empty: $f"; exit 1; } done echo "Checking uploads mount..." test -d /var/www/uploads || { echo "Missing /var/www/uploads"; exit 1; } echo "Validating Nginx ConfigMap syntax..." nginx -t echo "Pre-flight checks passed."
-          resources:
-              requests:
-                  - cpu: 25m 
-                  - memory: 32Mi
-              limits:
-                  - cpu: 50m 
-                  - memory: 32Mi
+            failureThreshold: 3 
 status: {}
