@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: nginx-frontend-sevice
+  name: nginx-frontend-svc
+spec:
+  ports:
+  - name: frontend-tcp-conn
+    port: 8080
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: frontend 
+  type: ClusterIP
+status:
+  loadBalancer: {}
