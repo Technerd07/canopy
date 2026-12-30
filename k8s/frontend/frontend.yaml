@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: canopy-frontend
+  name: frontend
+  namespace: canopy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - image: nginxfrontendv1:latest
+        imagePullPolicy: IfNotPresent 
+        name: nginxfrontendv1podcontainer
+        ports:
+          - name: http
+            containerPort: 80
+        resources: 
+          requests:
+             cpu: 100m
+             memory: 250Mi
+          limits:
+             cpu: 200m
+             memory: 500Mi 
+        startupProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            periodSeconds: 5
+            failureThreshold: 3
+        readinessProbe:
+            httpGet:
+                path: /healthz
+                port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 2 
+            failureThreshold: 3 
+status: {}

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-ingress-frontend
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: canopy.local
+    http:
+      paths:
+      - backend:
+          service:
+            name: nginx-frontend-svc
+            port:
+              number: 8080
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer: {}
